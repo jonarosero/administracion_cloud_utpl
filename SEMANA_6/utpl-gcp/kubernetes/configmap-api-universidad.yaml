@@ -1,7 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: api-universidad-config
-  namespace: utpl
-data:
-  UNIVERSIDAD_NOMBRE: UTPL
