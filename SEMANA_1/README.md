@@ -6,8 +6,6 @@
 - 1.2. Conceptos clave de Docker
 - 1.3. Dockerfiles y creación de imágenes
 
-📽️ **Presentación de la clase:** [`presentacion/semana1.html`](presentacion/semana1.html) (interactiva, en el navegador) o [`presentacion/Semana_1_Contenedores_Docker_UTPL.pptx`](presentacion/Semana_1_Contenedores_Docker_UTPL.pptx) (PowerPoint con animaciones por clic).
-Descárgala y ábrela en el navegador. Avanza con las flechas ← → o la barra espaciadora; `F` para pantalla completa.
 
 Esta guía tiene dos partes:
 
