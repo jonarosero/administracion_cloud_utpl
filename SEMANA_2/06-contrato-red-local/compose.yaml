@@ -1,0 +1,33 @@
+# El contrato del ejercicio 05 desplegado en un nodo blockchain persistente.
+#
+#   contrato (Hardhat) ──JSON-RPC──▶ nodo (Anvil) ──▶ volumen "cadena"
+#        │
+#        └── ./deployments (bind mount): aquí queda la dirección del contrato
+services:
+  nodo:
+    image: ghcr.io/foundry-rs/foundry:stable
+    user: root
+    command: ["anvil --host 0.0.0.0 --chain-id 31337 --state /datos/estado.json --state-interval 2"]
+    ports:
+      - "8545:8545"
+    volumes:
+      - cadena:/datos
+    healthcheck:
+      test: ["CMD", "cast", "block-number"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  contrato:
+    build: ../05-contrato-solidity     # el proyecto Hardhat del ejercicio 05
+    image: contrato-certificados:1.0   # nombre de la imagen que se construye
+    environment:
+      RPC_URL: http://nodo:8545         # "nodo" = nombre del servicio de arriba
+    volumes:
+      - ./deployments:/app/deployments  # bind mount: el JSON con la dirección queda en tu PC
+    depends_on:
+      nodo:
+        condition: service_healthy
+
+volumes:
+  cadena:

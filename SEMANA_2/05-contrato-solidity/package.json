@@ -1,0 +1,19 @@
+{
+  "name": "contrato-certificados-utpl",
+  "version": "1.0.0",
+  "description": "Contrato inteligente de certificados UTPL con Hardhat, empaquetado en Docker",
+  "type": "module",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy": "hardhat run scripts/deploy.ts --network nodo",
+    "interact": "hardhat run scripts/interact.ts --network nodo"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox-viem": "^5.0.7",
+    "@types/node": "^22.19.0",
+    "hardhat": "^3.24.0",
+    "typescript": "^7.0.2",
+    "viem": "^2.58.10"
+  }
+}

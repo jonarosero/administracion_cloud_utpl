@@ -1,0 +1,22 @@
+# El mismo nodo del ejercicio 02, ahora con un VOLUMEN para que la cadena sobreviva.
+services:
+  nodo:
+    image: ghcr.io/foundry-rs/foundry:stable
+    # La imagen corre como el usuario "foundry", pero un volumen nuevo pertenece a root.
+    # Corremos como root para que el nodo pueda escribir en /datos (solo para clase).
+    user: root
+    command:
+      - >-
+        anvil --host 0.0.0.0 --chain-id 31337 --block-time 5
+        --state /datos/estado.json
+        --state-interval 5
+    #   --state FILE        al arrancar, carga la cadena desde FILE (si existe)
+    #   --state-interval 5  cada 5 s guarda la cadena en FILE
+    ports:
+      - "8545:8545"
+    volumes:
+      - cadena:/datos          # NOMBRE_VOLUMEN:RUTA_DENTRO_DEL_CONTENEDOR
+
+# Volúmenes con nombre del proyecto. Docker lo crea como 03-nodo-persistente_cadena
+volumes:
+  cadena:

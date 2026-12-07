@@ -1,0 +1,9 @@
+# Un nodo blockchain local (Anvil, de Foundry) en un solo servicio.
+# SIN volumen: la cadena vive en la memoria del contenedor y se pierde con `docker compose down`.
+services:
+  nodo:
+    image: ghcr.io/foundry-rs/foundry:stable
+    # La imagen arranca con `sh -c`, por eso el comando completo va en una sola cadena.
+    command: ["anvil --host 0.0.0.0 --chain-id 31337 --block-time 5"]
+    ports:
+      - "8545:8545"   # puerto JSON-RPC: por aquí hablan las billeteras, Hardhat, cast, etc.

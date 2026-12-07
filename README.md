@@ -24,5 +24,6 @@ docker run hello-world
 | Semana | Tema | Carpeta |
 |---|---|---|
 | 1 | Virtualización ligera, conceptos de Docker, Dockerfiles e imágenes | [`SEMANA_1/`](SEMANA_1/) |
+| 2 | Volúmenes persistentes para blockchain, Docker Compose multinodo, registros de contenedores y primer contrato Solidity en Docker | [`SEMANA_2/`](SEMANA_2/) |
 
 Las siguientes semanas se irán agregando conforme avance el módulo.

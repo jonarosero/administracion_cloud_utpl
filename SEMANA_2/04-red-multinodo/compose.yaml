@@ -1,0 +1,52 @@
+# Red de varios servicios: dos nodos blockchain + un explorador que los consulta.
+#
+#   tu navegador ──▶ :8000 explorador ──(red "blockchain")──▶ nodo-a:8545
+#                                                       └──▶ nodo-b:8545
+#
+# Los nodos NO publican puertos: solo se llega a ellos desde dentro de la red.
+
+# Bloque reutilizable (ancla YAML): la configuración común de un nodo.
+x-nodo: &nodo-base
+  image: ghcr.io/foundry-rs/foundry:stable
+  user: root
+  networks: [blockchain]
+  healthcheck:
+    test: ["CMD", "cast", "block-number"]   # ¿responde el nodo por JSON-RPC?
+    interval: 5s
+    timeout: 3s
+    retries: 10
+
+services:
+  nodo-a:
+    <<: *nodo-base                 # copia todo lo de x-nodo aquí
+    command: ["anvil --host 0.0.0.0 --chain-id 1001 --block-time 3 --state /datos/estado.json --state-interval 5"]
+    volumes:
+      - cadena-a:/datos
+
+  nodo-b:
+    <<: *nodo-base
+    command: ["anvil --host 0.0.0.0 --chain-id 1002 --block-time 7 --state /datos/estado.json --state-interval 5"]
+    volumes:
+      - cadena-b:/datos
+
+  explorador:
+    build: ./explorador
+    ports:
+      - "8000:8000"
+    environment:
+      # nombre=url separados por comas. Las URLs usan los NOMBRES DE SERVICIO como host.
+      NODOS: "nodo-a=http://nodo-a:8545,nodo-b=http://nodo-b:8545"
+    networks: [blockchain, publica]
+    depends_on:
+      nodo-a:
+        condition: service_healthy
+      nodo-b:
+        condition: service_healthy
+
+networks:
+  blockchain:     # red interna de los nodos
+  publica:        # red por la que entra el tráfico del explorador
+
+volumes:
+  cadena-a:
+  cadena-b:

@@ -1,0 +1,11 @@
+# Hardhat (se generan al compilar)
+05-contrato-solidity/artifacts/
+05-contrato-solidity/cache/
+05-contrato-solidity/types/
+# Direcciones de despliegue locales (cambian en cada máquina)
+06-contrato-red-local/deployments/*.json
+# Ejercicio 01: archivos creados durante la práctica
+01-volumenes/mis-datos/*
+!01-volumenes/mis-datos/.gitkeep
+07-docker-hub/deployments/*.json
+07-docker-hub/.env

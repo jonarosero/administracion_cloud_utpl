@@ -1,0 +1,35 @@
+# El mismo despliegue del ejercicio 06, pero SIN build:
+# la imagen del contrato se descarga del registro (Docker Hub).
+#
+# Antes de usarlo define tu usuario de Docker Hub:
+#   macOS / Linux:   export DOCKERHUB_USUARIO=tu-usuario
+#   PowerShell:      $env:DOCKERHUB_USUARIO="tu-usuario"
+# o crea un archivo .env junto a este compose.yaml con:  DOCKERHUB_USUARIO=tu-usuario
+services:
+  nodo:
+    image: ghcr.io/foundry-rs/foundry:stable
+    user: root
+    command: ["anvil --host 0.0.0.0 --chain-id 31337 --state /datos/estado.json --state-interval 2"]
+    ports:
+      - "8545:8545"
+    volumes:
+      - cadena:/datos
+    healthcheck:
+      test: ["CMD", "cast", "block-number"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  contrato:
+    # REGISTRO/USUARIO/NOMBRE:ETIQUETA — sin registro delante, Docker usa docker.io (Docker Hub)
+    image: ${DOCKERHUB_USUARIO:?Define la variable DOCKERHUB_USUARIO}/contrato-certificados:1.0
+    environment:
+      RPC_URL: http://nodo:8545
+    volumes:
+      - ./deployments:/app/deployments
+    depends_on:
+      nodo:
+        condition: service_healthy
+
+volumes:
+  cadena:
